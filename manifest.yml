@@ -1,0 +1,25 @@
+lzc-sdk-version: "0.1"
+name: Grav
+package: xyz.mxue.grav
+version: 0.0.1
+description: Grav 是一个快速、简单且灵活的基于文件的 Web 平台。无需安装。只需解压 ZIP 存档，即可开始运行。
+homepage: https://github.com/getgrav/grav
+author: getgrav
+application:
+  subdomain: grav
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://grav.xyz.mxue.grav.lzcapp:80/
+services:
+  grav:
+    image: registry.lazycat.cloud/mxuexxmy/linuxserver/grav:61aa1c356a1cbcfc
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    binds:
+      - /lzcapp/var/config:/config

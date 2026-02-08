@@ -1,0 +1,30 @@
+{
+  "name": "Grav",
+  "package": "xyz.mxue.grav",
+  "description": "Grav 是一个快速、简单且灵活的基于文件的 Web 平台。无需安装。只需解压 ZIP 存档，即可开始运行。",
+  "homepage": "https://github.com/getgrav/grav",
+  "author": "getgrav",
+  "app_features": [],
+  "subdomain": "grav",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "grav_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_linuxserver_grav_latest": {
+    "originalImage": "linuxserver/grav:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/linuxserver/grav:61aa1c356a1cbcfc",
+    "timestamp": "2025-03-09T07:22:52.840Z"
+  },
+  "grav_volume_/config_action": "emptyDir",
+  "grav_volume_/config_location": "app_data"
+}
